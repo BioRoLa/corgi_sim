@@ -7,6 +7,14 @@ EXTERNPROTO "../protos/CorgiRobotABAD.proto"
 
 WorldInfo {
   basicTimeStep 1
+  # Robot feet and plates both use the "default" material. Webots' default
+  # bounce of 0.5 makes the faceted wheel meshes chatter on the plates.
+  contactProperties [
+    ContactProperties {
+      bounce 0
+      maxContactJoints 20
+    }
+  ]
   FPS 24
   optimalThreadCount 4
 }
@@ -21,8 +29,11 @@ TexturedBackgroundLight {
 RectangleArena {
   floorSize 10 10
 }
-Solid {
-  translation 0 0 0.05
+# Static stand: holds the robot body while the legs extend at startup.
+# No physics, and its bottom (z = 0.011) clears the 1 cm plates, so it never
+# touches or loads them.
+DEF SUPPORT_BOX Solid {
+  translation 0 0 0.061
   children [
     DEF BOX Shape {
       geometry Box {
@@ -31,18 +42,18 @@ Solid {
     }
   ]
   boundingObject USE BOX
-  physics Physics {
-  }
 }
 CorgiRobotABAD {
-  translation -0.02 0 0.191
+  translation -0.02 0 0.202
 }
 
+# Four force plates centred beneath the robot, one per foot
+# (A -> plate 1, B -> plate 4, C -> plate 3, D -> plate 2).
 Robot {
-  translation 1 0 0
+  translation 0 0 0
   children [
     TouchSensor {
-      translation 0.305 0.205 0.001
+      translation 0.305 0.205 0.005
       children [
         Shape {
           appearance PBRAppearance {
@@ -50,13 +61,13 @@ Robot {
             metalness 0
           }
           geometry Box {
-            size 0.6 0.4 0.001
+            size 0.6 0.4 0.01
           }
         }
       ]
       name "force_plate_1"
       boundingObject Box {
-        size 0.6 0.4 0.001
+        size 0.6 0.4 0.01
       }
       physics Physics {
         density -1
@@ -66,7 +77,7 @@ Robot {
       lookupTable []
     }
     TouchSensor {
-      translation -0.305 0.205 0.001
+      translation -0.305 0.205 0.005
       children [
         Shape {
           appearance PBRAppearance {
@@ -74,13 +85,13 @@ Robot {
             metalness 0
           }
           geometry Box {
-            size 0.6 0.4 0.001
+            size 0.6 0.4 0.01
           }
         }
       ]
       name "force_plate_2"
       boundingObject Box {
-        size 0.6 0.4 0.001
+        size 0.6 0.4 0.01
       }
       physics Physics {
         density -1
@@ -90,7 +101,7 @@ Robot {
       lookupTable []
     }
     TouchSensor {
-      translation -0.305 -0.205 0.001
+      translation -0.305 -0.205 0.005
       children [
         Shape {
           appearance PBRAppearance {
@@ -98,13 +109,13 @@ Robot {
             metalness 0
           }
           geometry Box {
-            size 0.6 0.4 0.001
+            size 0.6 0.4 0.01
           }
         }
       ]
       name "force_plate_3"
       boundingObject Box {
-        size 0.6 0.4 0.001
+        size 0.6 0.4 0.01
       }
       physics Physics {
         density -1
@@ -114,7 +125,7 @@ Robot {
       lookupTable []
     }
     TouchSensor {
-      translation 0.305 -0.205 0.001
+      translation 0.305 -0.205 0.005
       children [
         Shape {
           appearance PBRAppearance {
@@ -122,13 +133,13 @@ Robot {
             metalness 0
           }
           geometry Box {
-            size 0.6 0.4 0.001
+            size 0.6 0.4 0.01
           }
         }
       ]
       name "force_plate_4"
       boundingObject Box {
-        size 0.6 0.4 0.001
+        size 0.6 0.4 0.01
       }
       physics Physics {
         density -1

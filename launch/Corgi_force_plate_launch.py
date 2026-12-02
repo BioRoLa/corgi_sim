@@ -22,7 +22,7 @@ def generate_launch_description():
     webots_port = str(_find_free_port(start_port=int(os.environ.get('WEBOTS_PORT', '1234'))))
     
     # 1. 設定 Webots 世界檔路徑
-    world_path = os.path.join(package_dir, 'worlds', 'IFS_force_plate_axis_test.wbt')
+    world_path = os.path.join(package_dir, 'worlds', 'IFS_force_plate_Proto.wbt')
 
     # 2. 啟動 Webots
     webots = WebotsLauncher(

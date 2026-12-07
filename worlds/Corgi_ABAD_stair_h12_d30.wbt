@@ -19,10 +19,11 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation -0.12 -0.12 0.985 2.2
-  position 0.9 -1.9 0.55
-  followType "Pan and Tilt Shot"
-  followSmoothness 1
+  orientation -0.1559 0.3071 0.9388 0.9916
+  position -1.2 -2.6 1.0
+  follow "CorgiRobotABAD"
+  followType "Tracking Shot"
+  followSmoothness 0.2
 }
 Solid {
   translation 0 0 -0.12

@@ -9,6 +9,10 @@ stair run starts exactly like a flat-ground run. Ahead of the robot:
 The first riser is at x = FIRST_RISER (robot starts at x = -0.01; its front
 feet stand at about x = +0.25 after unfolding).
 
+The view is a rear three-quarter shot from (-1.2, -2.6, 1.0) looking at
+(0.7, 0, -0.1), with the robot and the whole stair in frame; it tracks the
+robot (keeps that offset) so the robot stays in view up to the landing.
+
 Usage: python3 make_stair_worlds.py            # the default set below
        python3 make_stair_worlds.py 6 30       # one world, H = 6 cm, D = 30 cm
 """
@@ -44,10 +48,11 @@ WorldInfo {{
   ]
 }}
 Viewpoint {{
-  orientation -0.12 -0.12 0.985 2.2
-  position 0.9 -1.9 0.55
-  followType "Pan and Tilt Shot"
-  followSmoothness 1
+  orientation -0.1559 0.3071 0.9388 0.9916
+  position -1.2 -2.6 1.0
+  follow "CorgiRobotABAD"
+  followType "Tracking Shot"
+  followSmoothness 0.2
 }}
 Solid {{
   translation 0 0 -0.12

@@ -841,7 +841,11 @@ class CorgiDriver:
         self.clock_pub = self.__node.create_publisher(Clock, 'clock', 1000)
         
         # 建立 TF 廣播器 (讓 Rviz 知道機器人在哪)
-        self.tf_broadcaster = TransformBroadcaster(self.__node) 
+        self.tf_broadcaster = TransformBroadcaster(self.__node)
+        # Body linear velocity, WORLD frame, ground truth, on the /tf tick.
+        # corgi_mpc reads it with state_source:=sim_driver.
+        self.body_velocity_pub = self.__node.create_publisher(
+            Vector3, 'sim/body/velocity', 10)
         
         # Fixed PID parameters (not using ROS2 parameter)
         # TUNED Params — updated from PID sweep 2026-06-29
@@ -1283,6 +1287,11 @@ class CorgiDriver:
         if self.__self_node:
             # 取得絕對位置 (X, Y, Z)
             pos = self.__self_node.getPosition()
+            # getVelocity is a Webots round trip every step (slow from WSL),
+            # so only when something listens. [vx, vy, vz, wx, wy, wz], world.
+            if self.body_velocity_pub.get_subscription_count() > 0:
+                vx, vy, vz = self.__self_node.getVelocity()[:3]
+                self.body_velocity_pub.publish(Vector3(x=vx, y=vy, z=vz))
             # 取得旋轉 (Axis-Angle: [x, y, z, angle])
             rot_field = self.__self_node.getField("rotation")
             if rot_field:

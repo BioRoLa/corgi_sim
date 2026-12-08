@@ -135,6 +135,7 @@ ros2 run corgi_csv_control corgi_csv_control demo_walk_sim \
 - `/motor/state` (corgi_msgs/MotorStateStamped) - Motor positions (θ, β), velocities, torques
 - `/imu` (corgi_msgs/ImuStamped) - Orientation (quaternion), angular velocity, linear acceleration
 - `/tf` (tf2_msgs/TFMessage) - Transform: `odom → base_link`
+- `/sim/body/velocity` (geometry_msgs/Vector3) - Body linear velocity, world frame, ground truth; published only while something subscribes
 
 ### Subscribed by CorgiDriver
 

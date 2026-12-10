@@ -1,3 +1,10 @@
+"""IFS_force_plate_Proto.wbt: four force plates under the robot, which rests on
+DEF SUPPORT_BOX until /trigger is enabled.
+
+CORGI_EXPERIMENT_MODE=1: the simulation does not pause at start, and the
+driver removes SUPPORT_BOX when /trigger is enabled. The plates publish
+sensor/force_plate_<1..4> (geometry_msgs/WrenchStamped).
+"""
 import os
 import socket
 import launch
@@ -68,6 +75,7 @@ def generate_launch_description():
     return LaunchDescription([
         launch.actions.SetEnvironmentVariable(name='USER', value=launch_user),
         launch.actions.SetEnvironmentVariable(name='USERNAME', value=launch_user),
+        # No start pause; the driver removes SUPPORT_BOX at /trigger.
         launch.actions.SetEnvironmentVariable(name='CORGI_EXPERIMENT_MODE', value='1'),
         webots,
         robot_driver,

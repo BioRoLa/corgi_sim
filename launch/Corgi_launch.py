@@ -1,3 +1,8 @@
+"""Corgi_ABAD.wbt: the robot on flat ground, resting on DEF SUPPORT_BOX.
+
+CORGI_EXPERIMENT_MODE=1: the simulation does not pause at start, and the
+driver removes SUPPORT_BOX when /trigger is enabled.
+"""
 import os
 import socket
 import launch
@@ -54,6 +59,8 @@ def generate_launch_description():
     return LaunchDescription([
         launch.actions.SetEnvironmentVariable(name='USER', value=launch_user),
         launch.actions.SetEnvironmentVariable(name='USERNAME', value=launch_user),
+        # No start pause; the driver removes SUPPORT_BOX at /trigger.
+        launch.actions.SetEnvironmentVariable(name='CORGI_EXPERIMENT_MODE', value='1'),
         webots,
         robot_driver,
         control_panel,

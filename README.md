@@ -68,8 +68,16 @@ source install/setup.bash
 **Important:** If running simulation in WSL2, use windows Webots version and ensure dns Tunneling is disabled in WSL2 config.
 
 ```bash
+# Flat ground (worlds/Corgi_ABAD.wbt)
 ros2 launch corgi_sim Corgi_launch.py
+
+# Four force plates under the robot (worlds/IFS_force_plate_Proto.wbt)
+ros2 launch corgi_sim Corgi_force_plate_launch.py
 ```
+
+In both worlds the robot starts on a support box (`DEF SUPPORT_BOX`). The
+simulation does not pause at start, and the driver removes the box when
+`/trigger` is enabled.
 
 ### 3. Run a Controller
 
@@ -116,7 +124,8 @@ corgi_sim/
 ├── CMakeLists.txt          # Minimal build config (Python only)
 ├── package.xml             # Dependencies: webots_ros2_driver, corgi_msgs
 ├── launch/
-│   └── Corgi_launch.py     # Main launch file
+│   ├── Corgi_launch.py             # Flat ground
+│   └── Corgi_force_plate_launch.py # Four force plates
 ├── protos/
 │   └── CorgiRobot.proto    # Webots robot definition
 ├── resource/

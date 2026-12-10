@@ -11,14 +11,15 @@
   <buildtool_depend>ament_cmake_python</buildtool_depend>
 
   <depend>rclpy</depend>
-  <depend>std_msgs</depend>
   <depend>webots_ros2_driver</depend>
   <depend>rosgraph_msgs</depend>
   <depend>geometry_msgs</depend>
-  <depend>builtin_interfaces</depend>
-  <depend>tf2_ros</depend>
+  <depend>nav_msgs</depend>
   <depend>corgi_msgs</depend>
-  <exec_depend>python3-yaml</exec_depend>
+  <!-- share/corgi_utils/config/module_directions.yaml: the per-leg directions
+       the robot bridge also reads (CONVENTIONS.md) -->
+  <exec_depend>corgi_utils</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
   
   <export>
     <build_type>ament_cmake</build_type>
